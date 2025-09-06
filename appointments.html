@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Government Appointments - Citizen Portal</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/appointments.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>Citizen Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="complaints.html" class="nav-link">Citizen Complaints</a>
+                <a href="appointments.html" class="nav-link active">Appointments</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+                <a href="news.html" class="nav-link">News & Updates</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="section active">
+            <div class="container">
+                <h2>Book Government Appointments</h2>
+                
+                <div class="appointment-services">
+                    <div class="service-tabs">
+                        <button class="tab-btn active" data-service="passport">Passport Services</button>
+                        <button class="tab-btn" data-service="driving">Driving License</button>
+                        <button class="tab-btn" data-service="marriage">Marriage Certificate</button>
+                        <button class="tab-btn" data-service="other">Other Services</button>
+                    </div>
+                    
+                    <!-- Passport Services -->
+                    <div class="service-content active" id="passport-service">
+                        <div class="service-info">
+                            <h3>Passport Seva Portal</h3>
+                            <p>Official passport services through Passport India</p>
+                            <a href="https://portal2.passportindia.gov.in" target="_blank" class="btn btn-outline">Visit Passport Seva</a>
+                        </div>
+                        
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Register/Login</h4>
+                                    <p>Create account on Passport Seva Portal</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Fill E-Form</h4>
+                                    <p>Download, fill, validate and save XML form</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Upload & Pay</h4>
+                                    <p>Upload XML form and make payment</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Book Appointment</h4>
+                                    <p>Schedule appointment at preferred PSK</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form class="passport-form">
+                            <div class="form-section">
+                                <h4>Passport Application Details</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="passport-type">Passport Type *</label>
+                                        <select id="passport-type" required>
+                                            <option value="">Select passport type</option>
+                                            <option value="fresh">Fresh Passport</option>
+                                            <option value="reissue">Reissue Passport</option>
+                                            <option value="renewal">Renewal</option>
+                                            <option value="tatkaal">Tatkaal</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="passport-category">Category *</label>
+                                        <select id="passport-category" required>
+                                            <option value="">Select category</option>
+                                            <option value="normal">Normal</option>
+                                            <option value="tatkaal">Tatkaal</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="applicant-name">Full Name *</label>
+                                        <input type="text" id="applicant-name" placeholder="As per official documents" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="father-name">Father's Name *</label>
+                                        <input type="text" id="father-name" placeholder="Father's full name" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="dob">Date of Birth *</label>
+                                        <input type="date" id="dob" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="place-of-birth">Place of Birth *</label>
+                                        <input type="text" id="place-of-birth" placeholder="City, State" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="current-address">Current Address *</label>
+                                    <textarea id="current-address" rows="3" placeholder="Complete current address" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="permanent-address">Permanent Address *</label>
+                                    <textarea id="permanent-address" rows="3" placeholder="Complete permanent address" required></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="mobile-passport">Mobile Number *</label>
+                                        <input type="tel" id="mobile-passport" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email-passport">Email Address *</label>
+                                        <input type="email" id="email-passport" placeholder="Your email address" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="emergency-contact">Emergency Contact</label>
+                                    <input type="text" id="emergency-contact" placeholder="Emergency contact person and number">
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Document Upload</h4>
+                                <div class="upload-section">
+                                    <div class="upload-item">
+                                        <label for="birth-certificate">Birth Certificate *</label>
+                                        <input type="file" id="birth-certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="address-proof">Address Proof *</label>
+                                        <input type="file" id="address-proof" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="photo">Passport Photo *</label>
+                                        <input type="file" id="photo" accept=".jpg,.jpeg,.png" required>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="signature">Signature *</label>
+                                        <input type="file" id="signature" accept=".jpg,.jpeg,.png" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>PSK Selection</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="state">State *</label>
+                                        <select id="state" required>
+                                            <option value="">Select state</option>
+                                            <option value="maharashtra">Maharashtra</option>
+                                            <option value="delhi">Delhi</option>
+                                            <option value="karnataka">Karnataka</option>
+                                            <option value="tamil-nadu">Tamil Nadu</option>
+                                            <option value="gujarat">Gujarat</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="city">City *</label>
+                                        <select id="city" required>
+                                            <option value="">Select city</option>
+                                            <option value="mumbai">Mumbai</option>
+                                            <option value="pune">Pune</option>
+                                            <option value="nagpur">Nagpur</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="psk">Passport Seva Kendra *</label>
+                                    <select id="psk" required>
+                                        <option value="">Select PSK</option>
+                                        <option value="mumbai-psk">Mumbai PSK</option>
+                                        <option value="pune-psk">Pune PSK</option>
+                                        <option value="nagpur-psk">Nagpur PSK</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="save-passport-draft">Save Draft</button>
+                                <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Other Services -->
+                    <div class="service-content" id="other-service">
+                        <div class="service-info">
+                            <h3>Other Government Services</h3>
+                            <p>Book appointments for various government services</p>
+                        </div>
+                        
+                        <form class="other-appointment-form">
+                            <div class="form-group">
+                                <label for="other-service-type">Service Type *</label>
+                                <select id="other-service-type" required>
+                                    <option value="">Select service</option>
+                                    <option value="driving-license">Driving License</option>
+                                    <option value="marriage-certificate">Marriage Certificate</option>
+                                    <option value="birth-certificate">Birth Certificate</option>
+                                    <option value="property-registration">Property Registration</option>
+                                    <option value="aadhar-update">Aadhar Update</option>
+                                    <option value="pan-card">PAN Card</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="other-office">Government Office *</label>
+                                <select id="other-office" required>
+                                    <option value="">Select office</option>
+                                    <option value="rto">RTO Office</option>
+                                    <option value="municipal-corporation">Municipal Corporation</option>
+                                    <option value="district-office">District Office</option>
+                                    <option value="aadhar-center">Aadhar Center</option>
+                                    <option value="pan-center">PAN Center</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="other-appointment-date">Preferred Date *</label>
+                                <input type="date" id="other-appointment-date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="other-appointment-time">Preferred Time *</label>
+                                <select id="other-appointment-time" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="other-contact">Contact Information *</label>
+                                <input type="email" id="other-contact" placeholder="Your email address" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Book Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Citizen Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/appointments.js"></script>
+</body>
+</html>

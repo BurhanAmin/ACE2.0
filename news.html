@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>News & Updates - Citizen Portal</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/news.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>Citizen Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="complaints.html" class="nav-link">Citizen Complaints</a>
+                <a href="appointments.html" class="nav-link">Appointments</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+                <a href="news.html" class="nav-link active">News & Updates</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="section active">
+            <div class="container">
+                <h2>Government News & Updates</h2>
+                <div class="news-container">
+                    <div class="news-filters">
+                        <h3>Filter by Source</h3>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-source="all">All Sources</button>
+                            <button class="filter-btn" data-source="india-gov">India.gov.in</button>
+                            <button class="filter-btn" data-source="mygov">MyGov.in</button>
+                            <button class="filter-btn" data-source="pib">PIB</button>
+                        </div>
+                    </div>
+                    
+                    <div class="news-content">
+                        <div class="news-header">
+                            <h3>Latest Updates</h3>
+                            <button class="btn btn-secondary" id="refresh-news">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                        
+                        <div class="news-grid" id="news-grid">
+                            <!-- News items will be loaded here -->
+                        </div>
+                        
+                        <div class="loading-spinner" id="loading-spinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading latest updates...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-sources">
+                    <h3>Government Sources</h3>
+                    <div class="sources-grid">
+                        <div class="source-card">
+                            <div class="source-logo">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h4>India.gov.in</h4>
+                            <p>Official Government of India Portal</p>
+                            <a href="https://www.india.gov.in" target="_blank" class="btn btn-outline">Visit Portal</a>
+                        </div>
+                        <div class="source-card">
+                            <div class="source-logo">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h4>MyGov.in</h4>
+                            <p>Citizen Engagement Platform</p>
+                            <a href="https://www.mygov.in" target="_blank" class="btn btn-outline">Visit Portal</a>
+                        </div>
+                        <div class="source-card">
+                            <div class="source-logo">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <h4>Press Information Bureau</h4>
+                            <p>Government Press Releases</p>
+                            <a href="https://pib.gov.in" target="_blank" class="btn btn-outline">Visit Portal</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Citizen Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/news.js"></script>
+</body>
+</html>

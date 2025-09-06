@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Document Services - Citizen Portal</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/documents.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>Citizen Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="complaints.html" class="nav-link">Citizen Complaints</a>
+                <a href="appointments.html" class="nav-link">Appointments</a>
+                <a href="documents.html" class="nav-link active">Documents</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+                <a href="news.html" class="nav-link">News & Updates</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="section active">
+            <div class="container">
+                <h2>Document Services</h2>
+                
+                <div class="document-services">
+                    <div class="service-tabs">
+                        <button class="tab-btn active" data-doc-service="aadhar">Aadhar Services</button>
+                        <button class="tab-btn" data-doc-service="pan">PAN Card</button>
+                        <button class="tab-btn" data-doc-service="other">Other Documents</button>
+                    </div>
+                    
+                    <!-- Aadhar Services -->
+                    <div class="service-content active" id="aadhar-service">
+                        <div class="service-info">
+                            <h3>UIDAI - Aadhar Services</h3>
+                            <p>Update your Aadhar details online or offline</p>
+                            <a href="https://myaadhaar.uidai.gov.in" target="_blank" class="btn btn-outline">Visit UIDAI</a>
+                        </div>
+                        
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Login/Register</h4>
+                                    <p>Use Aadhar number and OTP verification</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Choose Update Type</h4>
+                                    <p>Demographic details or biometrics</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Upload Documents</h4>
+                                    <p>Supporting PoI/PoA documents</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Get URN</h4>
+                                    <p>Update Request Number for tracking</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form class="aadhar-form">
+                            <div class="form-section">
+                                <h4>Personal Information</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="aadhar-number">Aadhar Number *</label>
+                                        <input type="text" id="aadhar-number" placeholder="12-digit Aadhar number" pattern="[0-9]{12}" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="mobile-aadhar">Mobile Number *</label>
+                                        <input type="tel" id="mobile-aadhar" placeholder="Registered mobile number" pattern="[0-9]{10}" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="update-type">Type of Update *</label>
+                                    <select id="update-type" required>
+                                        <option value="">Select update type</option>
+                                        <option value="demographic">Demographic Details (Name, Address, DOB)</option>
+                                        <option value="biometric">Biometric Details (Fingerprints, Iris)</option>
+                                        <option value="both">Both Demographic & Biometric</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Current Details</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="current-name">Current Name *</label>
+                                        <input type="text" id="current-name" placeholder="Name as per Aadhar" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="current-dob">Date of Birth *</label>
+                                        <input type="date" id="current-dob" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="current-address">Current Address *</label>
+                                    <textarea id="current-address" rows="3" placeholder="Address as per Aadhar" required></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Updated Details</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="updated-name">Updated Name</label>
+                                        <input type="text" id="updated-name" placeholder="New name (if changing)">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="updated-dob">Updated Date of Birth</label>
+                                        <input type="date" id="updated-dob">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="updated-address">Updated Address</label>
+                                    <textarea id="updated-address" rows="3" placeholder="New address (if changing)"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Supporting Documents</h4>
+                                <div class="upload-section">
+                                    <div class="upload-item">
+                                        <label for="poi-document">Proof of Identity *</label>
+                                        <input type="file" id="poi-document" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        <small>Passport, Voter ID, Driving License, etc.</small>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="poa-document">Proof of Address *</label>
+                                        <input type="file" id="poa-document" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        <small>Utility bill, Bank statement, etc.</small>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="dob-document">Proof of Date of Birth</label>
+                                        <input type="file" id="dob-document" accept=".pdf,.jpg,.jpeg,.png">
+                                        <small>Birth certificate, School certificate, etc.</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="save-aadhar-draft">Save Draft</button>
+                                <button type="submit" class="btn btn-primary">Submit Update Request</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- PAN Card Services -->
+                    <div class="service-content" id="pan-service">
+                        <div class="service-info">
+                            <h3>PAN Card Services</h3>
+                            <p>Apply for new PAN card or update existing details</p>
+                            <a href="https://www.incometax.gov.in" target="_blank" class="btn btn-outline">Visit Income Tax Portal</a>
+                        </div>
+                        
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Choose Service</h4>
+                                    <p>New PAN or update existing PAN</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Fill Form</h4>
+                                    <p>Complete PAN application form online</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Upload Documents</h4>
+                                    <p>Submit required identity and address proofs</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Payment & Submit</h4>
+                                    <p>Pay fees and submit application</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <form class="pan-form">
+                            <div class="form-section">
+                                <h4>Personal Information</h4>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pan-full-name">Full Name *</label>
+                                        <input type="text" id="pan-full-name" placeholder="Enter your full name as per documents" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pan-father-name">Father's Name *</label>
+                                        <input type="text" id="pan-father-name" placeholder="Father's full name" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="pan-dob">Date of Birth *</label>
+                                        <input type="date" id="pan-dob" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="pan-mobile">Mobile Number *</label>
+                                        <input type="tel" id="pan-mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="pan-email">Email Address *</label>
+                                    <input type="email" id="pan-email" placeholder="Your email address" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="pan-address">Address *</label>
+                                    <textarea id="pan-address" rows="3" placeholder="Complete address" required></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>PAN Details</h4>
+                                <div class="form-group">
+                                    <label for="pan-type">PAN Type *</label>
+                                    <select id="pan-type" required>
+                                        <option value="">Select PAN type</option>
+                                        <option value="individual">Individual</option>
+                                        <option value="huf">HUF (Hindu Undivided Family)</option>
+                                        <option value="company">Company</option>
+                                        <option value="firm">Firm/Partnership</option>
+                                        <option value="trust">Trust</option>
+                                        <option value="aop">AOP/BOI</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="pan-purpose">Purpose of PAN *</label>
+                                    <select id="pan-purpose" required>
+                                        <option value="">Select purpose</option>
+                                        <option value="income-tax">Income Tax Filing</option>
+                                        <option value="banking">Banking</option>
+                                        <option value="investment">Investment</option>
+                                        <option value="property">Property Transaction</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="existing-pan">Existing PAN (if any)</label>
+                                    <input type="text" id="existing-pan" placeholder="Enter existing PAN number" pattern="[A-Z]{5}[0-9]{4}[A-Z]{1}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4>Supporting Documents</h4>
+                                <div class="upload-section">
+                                    <div class="upload-item">
+                                        <label for="pan-identity-proof">Identity Proof *</label>
+                                        <input type="file" id="pan-identity-proof" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        <small>Aadhar, Passport, Voter ID, Driving License</small>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="pan-address-proof">Address Proof *</label>
+                                        <input type="file" id="pan-address-proof" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        <small>Utility bill, Bank statement, Rent agreement</small>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="pan-dob-proof">Date of Birth Proof *</label>
+                                        <input type="file" id="pan-dob-proof" accept=".pdf,.jpg,.jpeg,.png" required>
+                                        <small>Birth certificate, School certificate, Passport</small>
+                                    </div>
+                                    <div class="upload-item">
+                                        <label for="pan-photo">Passport Photo *</label>
+                                        <input type="file" id="pan-photo" accept=".jpg,.jpeg,.png" required>
+                                        <small>Recent passport size photograph</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-secondary" id="save-pan-draft">Save Draft</button>
+                                <button type="submit" class="btn btn-primary">Submit PAN Application</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Other Documents -->
+                    <div class="service-content" id="other-doc-service">
+                        <div class="document-types">
+                            <h3>Available Documents</h3>
+                            <div class="document-grid">
+                                <div class="document-card">
+                                    <i class="fas fa-credit-card"></i>
+                                    <h4>PAN Card</h4>
+                                    <p>Permanent Account Number</p>
+                                    <span class="fee">₹100</span>
+                                </div>
+                                <div class="document-card">
+                                    <i class="fas fa-id-card"></i>
+                                    <h4>Birth Certificate</h4>
+                                    <p>Official birth record</p>
+                                    <span class="fee">₹25</span>
+                                </div>
+                                <div class="document-card">
+                                    <i class="fas fa-heart"></i>
+                                    <h4>Marriage Certificate</h4>
+                                    <p>Marriage registration record</p>
+                                    <span class="fee">₹30</span>
+                                </div>
+                                <div class="document-card">
+                                    <i class="fas fa-car"></i>
+                                    <h4>Driver's License</h4>
+                                    <p>Driving permit application</p>
+                                    <span class="fee">₹200</span>
+                                </div>
+                                <div class="document-card">
+                                    <i class="fas fa-passport"></i>
+                                    <h4>Passport</h4>
+                                    <p>International travel document</p>
+                                    <span class="fee">₹1,500</span>
+                                </div>
+                                <div class="document-card">
+                                    <i class="fas fa-home"></i>
+                                    <h4>Property Deed</h4>
+                                    <p>Property ownership document</p>
+                                    <span class="fee">₹100</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="document-request-form">
+                            <h3>Request Form</h3>
+                            <form class="document-form">
+                                <div class="form-group">
+                                    <label for="document-type">Document Type *</label>
+                                    <select id="document-type" required>
+                                        <option value="">Select document</option>
+                                        <option value="pan-card">PAN Card</option>
+                                        <option value="birth-certificate">Birth Certificate</option>
+                                        <option value="marriage-certificate">Marriage Certificate</option>
+                                        <option value="drivers-license">Driver's License</option>
+                                        <option value="passport">Passport</option>
+                                        <option value="property-deed">Property Deed</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="full-name">Full Name *</label>
+                                    <input type="text" id="full-name" placeholder="Enter your full name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="date-of-birth">Date of Birth *</label>
+                                    <input type="date" id="date-of-birth" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="address">Address *</label>
+                                    <textarea id="address" rows="3" placeholder="Enter your address" required></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="purpose">Purpose of Request *</label>
+                                    <select id="purpose" required>
+                                        <option value="">Select purpose</option>
+                                        <option value="personal">Personal Use</option>
+                                        <option value="legal">Legal Proceedings</option>
+                                        <option value="employment">Employment</option>
+                                        <option value="education">Education</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="delivery-method">Delivery Method *</label>
+                                    <select id="delivery-method" required>
+                                        <option value="">Select delivery</option>
+                                        <option value="pickup">Office Pickup</option>
+                                        <option value="mail">Mail Delivery</option>
+                                        <option value="email">Email (PDF)</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Submit Request</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Citizen Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/documents.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+/* Payments Page Specific Styles */
+
+.payments-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.payment-methods {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.method-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.method-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 60px;
+}
+
+.method-card:hover,
+.method-card.active {
+    border-color: #ff8c00;
+    background: #fff8dc;
+}
+
+.method-card i {
+    font-size: 1.5rem;
+    color: #ff8c00;
+}
+
+.payment-form-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Responsive Design for Payments */
+@media (max-width: 768px) {
+    .payments-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .method-cards {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .method-card {
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-methods {
+        padding: 1.5rem;
+    }
+    
+    .payment-form-container {
+        padding: 1.5rem;
+    }
+    
+    .method-card {
+        padding: 0.8rem;
+        min-height: 50px;
+    }
+    
+    .method-card i {
+        font-size: 1.3rem;
+    }
+    
+    .method-cards {
+        gap: 0.5rem;
+    }
+}

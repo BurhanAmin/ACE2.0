@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Citizen Complaints - Government Portal</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/complaints.css">
+    <link rel="stylesheet" href="styles/react.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>Citizen Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="complaints.html" class="nav-link active">Citizen Complaints</a>
+                <a href="appointments.html" class="nav-link">Appointments</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+                <a href="news.html" class="nav-link">News & Updates</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="section active">
+            <div class="container">
+                <h2>Citizen Complaints & Grievances</h2>
+                
+                <!-- React Container -->
+                <div id="react-complaints"></div>
+                <div class="complaint-info">
+                    <div class="info-card">
+                        <h3>CPGRAMS Portal</h3>
+                        <p>Centralized Public Grievance Redress and Monitoring System</p>
+                        <a href="https://pgportal.gov.in" target="_blank" class="btn btn-outline">Visit CPGRAMS</a>
+                    </div>
+                    <div class="info-card">
+                        <h3>RTI Complaints</h3>
+                        <p>Central Information Commission (CIC)</p>
+                        <a href="https://cic.gov.in" target="_blank" class="btn btn-outline">Visit CIC</a>
+                    </div>
+                    <div class="info-card">
+                        <h3>Lokayukta</h3>
+                        <p>State-specific anti-corruption body</p>
+                        <a href="https://lokayukta.maharashtra.gov.in" target="_blank" class="btn btn-outline">Visit Lokayukta</a>
+                    </div>
+                </div>
+                
+                <div class="complaint-workflow">
+                    <h3>File Your Grievance</h3>
+                    <div class="workflow-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Registration</h4>
+                                <p>Register or login to CPGRAMS portal</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Submit Details</h4>
+                                <p>Provide complaint details and upload documents</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Get Registration ID</h4>
+                                <p>Receive tracking ID for status monitoring</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-container">
+                    <form class="complaint-form">
+                        <div class="form-section">
+                            <h4>Personal Information</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="full-name">Full Name *</label>
+                                    <input type="text" id="full-name" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mobile">Mobile Number *</label>
+                                    <input type="tel" id="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="email">Email Address *</label>
+                                    <input type="email" id="email" placeholder="Your email address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="aadhar">Aadhar Number</label>
+                                    <input type="text" id="aadhar" placeholder="12-digit Aadhar number" pattern="[0-9]{12}">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address">Complete Address *</label>
+                                <textarea id="address" rows="3" placeholder="Enter your complete address" required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h4>Complaint Details</h4>
+                            <div class="form-group">
+                                <label for="complaint-type">Type of Grievance *</label>
+                                <select id="complaint-type" required>
+                                    <option value="">Select grievance type</option>
+                                    <option value="service-delivery">Service Delivery Issues</option>
+                                    <option value="infrastructure">Infrastructure Problems</option>
+                                    <option value="corruption">Corruption/Malpractice</option>
+                                    <option value="rti">RTI Related</option>
+                                    <option value="women-safety">Women Safety</option>
+                                    <option value="environmental">Environmental Issues</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="department">Concerned Department *</label>
+                                <select id="department" required>
+                                    <option value="">Select department</option>
+                                    <option value="ministry-home">Ministry of Home Affairs</option>
+                                    <option value="ministry-finance">Ministry of Finance</option>
+                                    <option value="ministry-health">Ministry of Health</option>
+                                    <option value="ministry-education">Ministry of Education</option>
+                                    <option value="ministry-transport">Ministry of Transport</option>
+                                    <option value="ministry-environment">Ministry of Environment</option>
+                                    <option value="state-govt">State Government</option>
+                                    <option value="local-body">Local Body</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="location">Location of Issue *</label>
+                                <input type="text" id="location" placeholder="Enter specific location where issue occurred" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="description">Detailed Description *</label>
+                                <textarea id="description" rows="5" placeholder="Describe your grievance in detail. Include dates, names of officials involved, and any relevant information." required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="supporting-docs">Supporting Documents</label>
+                                <input type="file" id="supporting-docs" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                <small>Upload relevant documents (PDF, JPG, PNG, DOC) - Max 5MB per file</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h4>Declaration</h4>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="declaration" required>
+                                    <span class="checkmark"></span>
+                                    I declare that the information provided is true and correct to the best of my knowledge. I understand that providing false information may result in legal action.
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="save-draft">Save as Draft</button>
+                            <button type="submit" class="btn btn-primary">Submit Grievance</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="tracking-section">
+                    <h3>Track Your Complaint</h3>
+                    <div class="tracking-form">
+                        <div class="form-group">
+                            <label for="tracking-id">Registration ID</label>
+                            <input type="text" id="tracking-id" placeholder="Enter your CPGRAMS registration ID">
+                        </div>
+                        <button type="button" class="btn btn-outline" id="track-complaint">Track Status</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Citizen Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="dist/complaints.bundle.js"></script>
+</body>
+</html>

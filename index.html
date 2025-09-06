@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Citizen Portal - Government Services</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/react.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>Citizen Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="complaints.html" class="nav-link">Citizen Complaints</a>
+                <a href="appointments.html" class="nav-link">Appointments</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+                <a href="news.html" class="nav-link">News & Updates</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Welcome to Citizen Portal</h1>
+                    <p>Your one-stop destination for all government services. Access citizen complaints, book appointments, request documents, make payments, and stay updated with the latest government news.</p>
+                    <div class="hero-buttons">
+                        <a href="complaints.html" class="btn btn-primary">File a Complaint</a>
+                        <a href="appointments.html" class="btn btn-outline">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                
+                <!-- React Container -->
+                <div id="react-home"></div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Citizen Complaints</h3>
+                        <p>File grievances through CPGRAMS, RTI complaints, and Lokayukta services</p>
+                        <a href="complaints.html" class="btn btn-outline">File Complaint</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3>Appointments</h3>
+                        <p>Book appointments for passport services, driving license, and other government services</p>
+                        <a href="appointments.html" class="btn btn-outline">Book Now</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Document Services</h3>
+                        <p>Apply for Aadhar updates, PAN card, and other essential documents</p>
+                        <a href="documents.html" class="btn btn-outline">Request Document</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h3>Utility Payments</h3>
+                        <p>Pay electricity, water, gas bills and other utility payments online</p>
+                        <a href="payments.html" class="btn btn-outline">Make Payment</a>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3>News & Updates</h3>
+                        <p>Stay updated with latest government policies and announcements</p>
+                        <a href="news.html" class="btn btn-outline">Read News</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose Our Portal?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure & Safe</h3>
+                        <p>Your data is protected with advanced security measures and encryption</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <h3>24/7 Available</h3>
+                        <p>Access government services anytime, anywhere with our online platform</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Friendly</h3>
+                        <p>Fully responsive design that works perfectly on all devices</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Support</h3>
+                        <p>Get help and support for all your government service needs</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <h2>Portal Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">50,000+</div>
+                        <div class="stat-label">Complaints Resolved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1,00,000+</div>
+                        <div class="stat-label">Appointments Booked</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2,50,000+</div>
+                        <div class="stat-label">Documents Processed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5,00,000+</div>
+                        <div class="stat-label">Payments Processed</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Citizen Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+    <script src="dist/main.bundle.js"></script>
+</body>
+</html>
