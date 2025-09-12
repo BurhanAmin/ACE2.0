@@ -40,6 +40,18 @@ const HomePage = () => {
       link: 'payments.html'
     },
     {
+      title: 'Travel Information',
+      description: 'Find flights, trains, and buses with real-time information from Yatra and IRCTC',
+      icon: <i className="fas fa-plane"></i>,
+      link: 'travel.html'
+    },
+    {
+      title: 'Local Business',
+      description: 'Discover and support local businesses in your area with detailed information',
+      icon: <i className="fas fa-store"></i>,
+      link: 'local-business.html'
+    },
+    {
       title: 'News & Updates',
       description: 'Stay updated with latest government policies and announcements',
       icon: <i className="fas fa-newspaper"></i>,
@@ -47,8 +59,60 @@ const HomePage = () => {
     }
   ];
 
+  const trafficAlerts = [
+    {
+      id: 1,
+      type: 'warning',
+      message: 'Heavy traffic on Highway 101 due to construction work. Expect 30-minute delays.',
+      time: '2 hours ago',
+      location: 'Highway 101, Downtown'
+    },
+    {
+      id: 2,
+      type: 'info',
+      message: 'New traffic light installed at Main Street intersection. Please drive carefully.',
+      time: '4 hours ago',
+      location: 'Main Street & 5th Avenue'
+    },
+    {
+      id: 3,
+      type: 'alert',
+      message: 'Road closure on Oak Street for emergency repairs. Use alternate routes.',
+      time: '6 hours ago',
+      location: 'Oak Street, City Center'
+    }
+  ];
+
   return (
     <div className="react-home-page">
+      {/* Traffic Alerts Section */}
+      <div className="traffic-alerts">
+        <div className="container">
+          <h2>Traffic Alerts</h2>
+          <div className="alerts-container">
+            {trafficAlerts.map(alert => (
+              <div key={alert.id} className={`alert alert-${alert.type}`}>
+                <div className="alert-icon">
+                  <i className={`fas fa-${alert.type === 'warning' ? 'exclamation-triangle' : 
+                    alert.type === 'alert' ? 'exclamation-circle' : 'info-circle'}`}></i>
+                </div>
+                <div className="alert-content">
+                  <p className="alert-message">{alert.message}</p>
+                  <div className="alert-meta">
+                    <span className="alert-location">
+                      <i className="fas fa-map-marker-alt"></i> {alert.location}
+                    </span>
+                    <span className="alert-time">
+                      <i className="fas fa-clock"></i> {alert.time}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      
       {/* Enhanced Service Cards */}
       <div className="services">
         <div className="container">
@@ -72,6 +136,8 @@ const HomePage = () => {
                      service.title === 'Appointments' ? 'Book Now' :
                      service.title === 'Document Services' ? 'Request Document' :
                      service.title === 'Utility Payments' ? 'Make Payment' :
+                     service.title === 'Travel Information' ? 'Search Travel' :
+                     service.title === 'Local Business' ? 'Find Business' :
                      'Read News'}
                   </Button>
                 }

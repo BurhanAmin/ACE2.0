@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Travel Information - Citizen Portal</title>
+    <link rel="stylesheet" href="styles/common.css">
+    <link rel="stylesheet" href="styles/travel.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-landmark"></i>
+                <h1>Citizen Portal</h1>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="complaints.html" class="nav-link">Citizen Complaints</a>
+                <a href="appointments.html" class="nav-link">Appointments</a>
+                <a href="documents.html" class="nav-link">Documents</a>
+                <a href="payments.html" class="nav-link">Payments</a>
+                <a href="news.html" class="nav-link">News & Updates</a>
+                <a href="travel.html" class="nav-link active">Travel</a>
+                <a href="local-business.html" class="nav-link">Local Business</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Travel Information</h1>
+                    <p>Find the best travel options with real-time information from Yatra and IRCTC. Search for flights, trains, and buses to plan your journey.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="travel-search">
+            <div class="container">
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="flight">Flights</button>
+                    <button class="tab-btn" data-tab="train">Trains</button>
+                    <button class="tab-btn" data-tab="bus">Buses</button>
+                </div>
+
+                <!-- Flight Search -->
+                <div class="search-form active" id="flight-search">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="flight-from">From</label>
+                            <input type="text" id="flight-from" placeholder="Enter departure city" autocomplete="off">
+                            <div class="suggestions" id="flight-from-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-to">To</label>
+                            <input type="text" id="flight-to" placeholder="Enter destination city" autocomplete="off">
+                            <div class="suggestions" id="flight-to-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-departure">Departure Date</label>
+                            <input type="date" id="flight-departure">
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-return">Return Date (Optional)</label>
+                            <input type="date" id="flight-return">
+                        </div>
+                        <div class="form-group">
+                            <label for="flight-passengers">Passengers</label>
+                            <select id="flight-passengers">
+                                <option value="1">1 Passenger</option>
+                                <option value="2">2 Passengers</option>
+                                <option value="3">3 Passengers</option>
+                                <option value="4">4 Passengers</option>
+                                <option value="5">5+ Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary search-btn" id="search-flights">
+                        <i class="fas fa-search"></i> Search Flights
+                    </button>
+                </div>
+
+                <!-- Train Search -->
+                <div class="search-form" id="train-search">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="train-from">From Station</label>
+                            <input type="text" id="train-from" placeholder="Enter departure station" autocomplete="off">
+                            <div class="suggestions" id="train-from-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="train-to">To Station</label>
+                            <input type="text" id="train-to" placeholder="Enter destination station" autocomplete="off">
+                            <div class="suggestions" id="train-to-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="train-date">Journey Date</label>
+                            <input type="date" id="train-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="train-class">Class</label>
+                            <select id="train-class">
+                                <option value="ALL">All Classes</option>
+                                <option value="1A">1st AC</option>
+                                <option value="2A">2nd AC</option>
+                                <option value="3A">3rd AC</option>
+                                <option value="SL">Sleeper</option>
+                                <option value="CC">AC Chair Car</option>
+                                <option value="2S">2nd Sitting</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary search-btn" id="search-trains">
+                        <i class="fas fa-search"></i> Search Trains
+                    </button>
+                </div>
+
+                <!-- Bus Search -->
+                <div class="search-form" id="bus-search">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bus-from">From</label>
+                            <input type="text" id="bus-from" placeholder="Enter departure city" autocomplete="off">
+                            <div class="suggestions" id="bus-from-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bus-to">To</label>
+                            <input type="text" id="bus-to" placeholder="Enter destination city" autocomplete="off">
+                            <div class="suggestions" id="bus-to-suggestions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="bus-date">Travel Date</label>
+                            <input type="date" id="bus-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="bus-type">Bus Type</label>
+                            <select id="bus-type">
+                                <option value="ALL">All Types</option>
+                                <option value="AC">AC</option>
+                                <option value="NON_AC">Non-AC</option>
+                                <option value="SLEEPER">Sleeper</option>
+                                <option value="SEATER">Seater</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary search-btn" id="search-buses">
+                        <i class="fas fa-search"></i> Search Buses
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-results">
+            <div class="container">
+                <div class="results-header">
+                    <h2>Search Results</h2>
+                    <div class="results-filters">
+                        <select id="sort-by">
+                            <option value="price">Sort by Price</option>
+                            <option value="duration">Sort by Duration</option>
+                            <option value="departure">Sort by Departure Time</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="loading" id="loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Searching for travel options...</p>
+                </div>
+                <div class="results-container" id="results-container">
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No search performed yet</h3>
+                        <p>Enter your travel details above to find the best options</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="travel-info">
+            <div class="container">
+                <h2>Travel Information & Tips</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-plane"></i>
+                        <h3>Flight Booking</h3>
+                        <p>Book domestic and international flights with real-time pricing and availability from Yatra API</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-train"></i>
+                        <h3>Train Reservations</h3>
+                        <p>Check train schedules, seat availability, and book tickets through IRCTC integration</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-bus"></i>
+                        <h3>Bus Services</h3>
+                        <p>Find intercity and interstate bus services with various operators and comfort levels</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-info-circle"></i>
+                        <h3>Travel Alerts</h3>
+                        <p>Get real-time updates on delays, cancellations, and important travel information</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Citizen Portal. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/travel.js"></script>
+</body>
+</html>

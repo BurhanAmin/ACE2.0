@@ -355,6 +355,104 @@
   border-top: 1px solid #e1e8ed;
 }
 
+/* Traffic Alerts Section */
+.traffic-alerts {
+  padding: 60px 0;
+  background: #f8f9fa;
+}
+
+.traffic-alerts h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #333;
+  font-size: 2.5rem;
+}
+
+.alerts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.alert:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border-left: 4px solid #ffc107;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #d1ecf1 0%, #a8e6cf 100%);
+  border-left: 4px solid #17a2b8;
+}
+
+.alert-alert {
+  background: linear-gradient(135deg, #f8d7da 0%, #ffb3ba 100%);
+  border-left: 4px solid #dc3545;
+}
+
+.alert-icon {
+  margin-right: 15px;
+  font-size: 1.5rem;
+  margin-top: 2px;
+}
+
+.alert-warning .alert-icon {
+  color: #856404;
+}
+
+.alert-info .alert-icon {
+  color: #0c5460;
+}
+
+.alert-alert .alert-icon {
+  color: #721c24;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-message {
+  margin: 0 0 10px 0;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+
+.alert-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.alert-location,
+.alert-time {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.alert-location i,
+.alert-time i {
+  font-size: 0.8rem;
+}
+
 /* React-specific page styles */
 .react-complaints-page .complaint-info {
   display: grid;

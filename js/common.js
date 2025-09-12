@@ -355,3 +355,185 @@ function addMobileMenu() {
 
 // Initialize mobile menu
 document.addEventListener('DOMContentLoaded', addMobileMenu);
+
+// Authentication functionality
+let auth, currentUser = null;
+
+// Initialize Firebase Auth
+function initializeAuth() {
+    // Check if Firebase is available
+    if (typeof firebase !== 'undefined') {
+        const firebaseConfig = {
+            apiKey: "AIzaSyAR5IFA9R4hhy78XGmDzUWeBJ2_lDhKdIo",
+            authDomain: "acehackathon-b64f8.firebaseapp.com",
+            projectId: "acehackathon-b64f8",
+            storageBucket: "acehackathon-b64f8.firebasestorage.app",
+            messagingSenderId: "162890840986",
+            appId: "1:162890840986:web:dd3a5d480e74b40e7b5823",
+            measurementId: "G-6CYPZYR40Z"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        auth = firebase.auth();
+        
+        // Listen for auth state changes
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
+            updateAuthUI();
+        });
+    }
+}
+
+// Update authentication UI
+function updateAuthUI() {
+    const nav = document.querySelector('.nav');
+    if (!nav) return;
+    
+    // Remove existing auth buttons
+    const existingAuthBtn = nav.querySelector('.auth-btn');
+    if (existingAuthBtn) {
+        existingAuthBtn.remove();
+    }
+    
+    if (currentUser) {
+        // User is logged in - show logout button
+        const logoutBtn = document.createElement('a');
+        logoutBtn.href = '#';
+        logoutBtn.className = 'nav-link auth-btn';
+        logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+        logoutBtn.addEventListener('click', handleLogout);
+        nav.appendChild(logoutBtn);
+        
+        // Add user info to header
+        addUserInfo();
+    } else {
+        // User is not logged in - show login button
+        const loginBtn = document.createElement('a');
+        loginBtn.href = 'login.html';
+        loginBtn.className = 'nav-link auth-btn';
+        loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login';
+        nav.appendChild(loginBtn);
+        
+        // Remove user info if exists
+        removeUserInfo();
+    }
+}
+
+// Add user information to header
+function addUserInfo() {
+    const header = document.querySelector('.header .container');
+    if (!header || header.querySelector('.user-info')) return;
+    
+    const userInfo = document.createElement('div');
+    userInfo.className = 'user-info';
+    userInfo.innerHTML = `
+        <div class="user-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="user-details">
+            <span class="user-name">${currentUser.displayName || 'User'}</span>
+            <span class="user-email">${currentUser.email}</span>
+        </div>
+    `;
+    
+    // Add styles for user info
+    const style = document.createElement('style');
+    style.textContent = `
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            margin-right: 20px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .user-email {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .user-info {
+                display: none;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+    
+    header.insertBefore(userInfo, header.querySelector('.nav'));
+}
+
+// Remove user information from header
+function removeUserInfo() {
+    const userInfo = document.querySelector('.user-info');
+    if (userInfo) {
+        userInfo.remove();
+    }
+}
+
+// Handle logout
+function handleLogout(e) {
+    e.preventDefault();
+    
+    if (auth) {
+        auth.signOut().then(() => {
+            console.log('User logged out successfully');
+            // Redirect to home page
+            window.location.href = 'index.html';
+        }).catch((error) => {
+            console.error('Logout error:', error);
+            showMessage('Error logging out. Please try again.', 'error');
+        });
+    }
+}
+
+// Check if user is authenticated
+function isAuthenticated() {
+    return currentUser !== null;
+}
+
+// Get current user
+function getCurrentUser() {
+    return currentUser;
+}
+
+// Initialize authentication when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    // Load Firebase SDK if not already loaded
+    if (typeof firebase === 'undefined') {
+        const script = document.createElement('script');
+        script.src = 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+        script.onload = function() {
+            const authScript = document.createElement('script');
+            authScript.src = 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
+            authScript.onload = initializeAuth;
+            document.head.appendChild(authScript);
+        };
+        document.head.appendChild(script);
+    } else {
+        initializeAuth();
+    }
+});
